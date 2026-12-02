@@ -11,9 +11,9 @@ set -euo pipefail
 # Reads the list on stdin, prints one display name (or nothing when no Gemini model is listed).
 # Sort keys: Pro family first, newest version (sort -V), then effort High > XHigh > Medium > Low.
 pick_model() {
-  grep -oE 'Gemini [0-9]+(\.[0-9]+)* [A-Za-z]+ \((Low|Medium|High|XHigh)\)' \
+  grep -oE 'Gemini [0-9]+(\.[0-9]+)* [A-Za-z][A-Za-z-]*( [A-Za-z][A-Za-z-]*)* \((Low|Medium|High|XHigh)\)' \
     | awk '{
-        eff = $4; gsub(/[()]/, "", eff)
+        eff = $NF; gsub(/[()]/, "", eff)
         rank = (eff == "High") ? 3 : (eff == "XHigh") ? 2 : (eff == "Medium") ? 1 : 0
         print ($3 == "Pro" ? 1 : 0) "\t" $2 "\t" rank "\t" $0
       }' \
@@ -42,6 +42,10 @@ selftest() {
     $'Gemini 3.1 Pro (High)\nGemini 3.5 Pro (Low)\nGemini 3.5 Pro (High)\nGemini 3.5 Pro (Medium)\nGemini 3.8 Flash (High)'
   check "older Pro beats newer Flash" "Gemini 3.1 Pro (High)" \
     $'Gemini 3.8 Flash (High)\nGemini 3.1 Pro (High)'
+  check "multi-word Pro family beats Flash" "Gemini 3.5 Pro Preview (High)" \
+    $'Gemini 3.1 Flash (High)\nGemini 3.5 Pro Preview (High)'
+  check "hyphenated family is picked" "Gemini 3.9 Flash-Lite (High)" \
+    $'Gemini 3.9 Flash-Lite (Low)\nGemini 3.9 Flash-Lite (High)'
   check "3.10 beats 3.9" "Gemini 3.10 Flash (High)" \
     $'Gemini 3.9 Flash (High)\nGemini 3.10 Flash (High)\nGemini 3.2 Flash (High)'
   check "Pro 3.10 beats Pro 3.9" "Gemini 3.10 Pro (High)" \
