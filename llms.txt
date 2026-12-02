@@ -4,19 +4,20 @@
 
 ## What this repo does
 
-Antigravity CLI (agy) reaches Gemini Pro/Flash on a Google subscription, plus other models listed by `agy models`. This repo covers driving it from Claude Code:
+Antigravity CLI (agy) reaches Gemini models on a Google subscription. The list changes often, so `agy models` is the source of truth. In a 2026-12 test it showed only Gemini 4 Hydrogen (High, XHigh, Medium, Low). This repo covers driving it from Claude Code:
 
 1. Complementary web research: Gemini often reaches sources that Claude web_search / web_fetch miss under anti-bot
 2. Put idle Gemini subscription or student-promo quota to work via `agy -p`
-3. Optional Claude Sonnet 4.6 / Opus 4.6 through agy for light assist next to main Claude Code sessions
+3. A Gemini second opinion next to main Claude Code sessions (Google removed Claude and GPT-OSS from agy on 2026-11-02)
 4. Share the system prompt by symlinking AGENTS.md to CLAUDE.md (agy reads AGENTS.md natively)
 5. research-prefix.md: model-agnostic research-method prefix for headless CLIs (agy -p, grok -p, claude -p)
-6. scripts/ccagy.sh: prepends the prefix and runs agy -p from a clean temp cwd
+6. scripts/ccagy.sh: prepends the prefix and runs agy -p from a clean temp cwd; with no model argument it picks Pro family first, then newest version, then High effort from `agy models`; `--selftest` checks the picker
 
 ## Key facts
 
 - agy runs on the Gemini subscription quota when logged in with Google; setting GEMINI_API_KEY forces API billing instead
 - agy -p is the non-interactive one-shot mode; --model takes the exact display name from `agy models`
+- Gemini 4 Argon (Pro tier) is only for Google AI Ultra and directly paid Google AI Pro plans; trial or promo-bundled accounts get an `unavailable` error from agy, which is plan gating, not a wrapper bug
 - Claude Code remains the daily driver; this repo is a complementary lane, not a replacement
 
 ## Scope

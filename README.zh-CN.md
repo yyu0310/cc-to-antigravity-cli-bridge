@@ -22,9 +22,9 @@ Claude 的 `web_search` / `web_fetch` 碰到一点反爬机制，经常整片爬
 
 旧的 Gemini CLI 已于 2026-06-18 停用；现在要用订阅额度，走 Antigravity CLI（`agy`）。
 
-### 3. Claude 旁边多几条模型路
+### 3. Claude 旁边的第二意见
 
-`agy` 不只 Gemini。你也可以调用 Claude Sonnet 4.6、Claude Opus 4.6 做轻量辅助：第二意见、平行草稿，或想多跑一轮又不想跟主力 CC session 抢同一套节奏时。
+Google 已在 2026-11-02 把 Claude 与 GPT-OSS 从 `agy` 移除，现在只剩 Gemini。这仍然能当第二意见：平行草稿、对照 Claude 的答案，或想多跑一轮又不想跟主力 CC session 抢同一套节奏时。当前的模型清单见[模型](#模型)。
 
 ### 4. 研究方法前缀，让 headless 回答更硬
 
@@ -47,13 +47,16 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash
 ```bash
 # 研究前缀 + 干净 cwd（建议）
 scripts/ccagy.sh "台北市好吃的炸鸡店"
-scripts/ccagy.sh "你的问题" "Gemini 3.8 Flash (Medium)"
+scripts/ccagy.sh "你的问题" "<agy models 列出的显示名称>"
 
 # 直接 one-shot
-agy -p "你的问题" --model "Gemini 3.8 Flash (High)"
+agy -p "你的问题" --model "<agy models 列出的显示名称>"
+
+# 用写死的假清单检查挑模型逻辑（不会调用 agy）
+scripts/ccagy.sh --selftest
 ```
 
-`ccagy.sh` 会垫上研究前缀，并从临时目录执行，避免项目的 `AGENTS.md` / 规则污染纯研究查询。不带模型参数时，它会从 `agy models` 挑最新的 Gemini Pro (High)，没有 Pro 就挑最新的 Flash (High)，模型改名也不会坏。
+`ccagy.sh` 会垫上研究前缀，并从临时目录执行，避免项目的 `AGENTS.md` / 规则污染纯研究查询。不带模型参数时，它会读 `agy models`，先挑 Pro 家族，再挑最新版本，再挑 High 档位。只要是 `Gemini <版本> <家族名> (<档位>)` 这种格式都算，所以改名或冒出新家族名都不会坏。只有清单里完全没有 Gemini 模型时，它才会以「no Gemini model found」结束（exit 1）。
 
 实测效果（同一个 Gemini 3.1 Pro、同一题）：没有前缀时是平铺列点、来源含糊、没有日期；加了前缀后是结论先行、具名来源加日期、查证事实与主观分开，还会说明用了哪几个搜索角度。
 
@@ -67,14 +70,11 @@ ln -s CLAUDE.md AGENTS.md
 
 ## 模型
 
-`--model` 的值是 `agy models` 列出的逐字显示名称。清单经常变动，以下是 2026-10-25 的版本：
+`--model` 的值是 `agy models` 列出的逐字显示名称。清单经常变动，请以 `agy models` 为准，不要照抄表格。2026-12 的实测只列出 Gemini 4 Hydrogen（High、XHigh、Medium、Low），名称里没有 Pro 也没有 Flash。`ccagy.sh` 会自动从实时清单挑。
 
-| 模型 | 推理档位 |
-|---|---|
-| Gemini 3.8 Flash | Low / Medium / High |
-| Claude Sonnet 4.6 | Thinking |
-| Claude Opus 4.6 | Thinking |
-| GPT-OSS 120B | Medium |
+Google 已在 2026-11-02 把 Claude 与 GPT-OSS 从 `agy` 移除。
+
+Gemini 4 Argon 是 Pro 级模型，只给 Google AI Ultra 与直接付费的 Google AI Pro 方案。试用或绑约促销的账号看不到它，`agy` 会回 `unavailable` 错误。这是方案限制，不是 wrapper 坏掉。
 
 ## 范围说明
 
@@ -85,6 +85,6 @@ ln -s CLAUDE.md AGENTS.md
 ## 文件
 
 - `research-prefix.md`：研究方法 prompt 前缀（英文）
-- `scripts/ccagy.sh`：前缀加 `agy -p`、从干净 cwd 跑
+- `scripts/ccagy.sh`：前缀加 `agy -p`、从干净 cwd 跑，附挑模型逻辑的 `--selftest`
 - `README.md`（EN，默认）／`README.zh-TW.md`／`README.zh-CN.md`
 - `AGENTS.md`：共享 system prompt；`CLAUDE.md` 是指向它的 symlink

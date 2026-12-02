@@ -22,9 +22,9 @@ Many people still have an active Gemini student year from the 2025 promo, or ano
 
 Old Gemini CLI was deprecated on 2026-06-18; subscription access today goes through Antigravity CLI (`agy`).
 
-### 3. Extra models next to Claude
+### 3. A second opinion next to Claude
 
-`agy` is not Gemini-only. You can also call Claude Sonnet 4.6 and Claude Opus 4.6 through it for light assist work: second opinions, parallel drafts, overflow when you want another pass without burning your main CC session the same way.
+Google removed Claude and GPT-OSS from `agy` on 2026-11-02, so it is Gemini-only now. That still works as a second opinion: parallel drafts, cross-checks on a Claude answer, or overflow when you want another pass without burning your main CC session the same way. See [Models](#models) for what the list looks like today.
 
 ### 4. Better headless answers with a research prefix
 
@@ -47,13 +47,16 @@ Run `agy` once, choose "Login with Google", and sign in with the account that ho
 ```bash
 # research with prefix, clean cwd (recommended)
 scripts/ccagy.sh "best fried chicken in Taipei"
-scripts/ccagy.sh "your question" "Gemini 3.8 Flash (Medium)"
+scripts/ccagy.sh "your question" "<display name from agy models>"
 
 # raw one-shot
-agy -p "your question" --model "Gemini 3.8 Flash (High)"
+agy -p "your question" --model "<display name from agy models>"
+
+# check the model picker against fixed fake lists (no agy call)
+scripts/ccagy.sh --selftest
 ```
 
-`ccagy.sh` prepends the research prefix and runs from a temp directory so project `AGENTS.md` / rules do not leak into a pure research query. With no model argument it picks the newest Gemini Pro (High) from `agy models`, or the newest Flash (High) when no Pro is listed, so a model rename does not break it.
+`ccagy.sh` prepends the research prefix and runs from a temp directory so project `AGENTS.md` / rules do not leak into a pure research query. With no model argument it reads `agy models` and picks a Pro family first, then the newest version, then High effort. Any `Gemini <version> <Family> (<effort>)` line counts, so a rename or a new family name does not break it. It exits 1 with "no Gemini model found" only when the list has no Gemini model.
 
 Measured effect (same Gemini 3.1 Pro, same query): without the prefix, a flat list with vague sources and no dates; with it, a decision-first answer, named sources with dates, facts separated from opinion, and which search angles were used.
 
@@ -67,14 +70,11 @@ ln -s CLAUDE.md AGENTS.md
 
 ## Models
 
-`--model` takes the exact display name from `agy models`. The list changes often; this is what it showed on 2026-10-25:
+`--model` takes the exact display name from `agy models`. The list changes often, so treat `agy models` as the source of truth and do not copy names from a table. In a 2026-12 test it listed only Gemini 4 Hydrogen (High, XHigh, Medium, Low), with no Pro or Flash in the name. `ccagy.sh` picks from the live list for you.
 
-| Model | Reasoning tiers |
-|---|---|
-| Gemini 3.8 Flash | Low / Medium / High |
-| Claude Sonnet 4.6 | Thinking |
-| Claude Opus 4.6 | Thinking |
-| GPT-OSS 120B | Medium |
+Google removed Claude and GPT-OSS from `agy` on 2026-11-02.
+
+Gemini 4 Argon, the Pro-tier model, is only for Google AI Ultra and directly paid Google AI Pro plans. Trial or promo-bundled accounts do not see it, and `agy` answers with an `unavailable` error. That is plan gating, not a broken wrapper.
 
 ## Scope notes
 
@@ -85,6 +85,6 @@ If you want a full Claude environment replacement, use Claude Code. If you want 
 ## Files
 
 - `research-prefix.md`: research-method prompt prefix (English)
-- `scripts/ccagy.sh`: prefix + `agy -p` from a clean cwd
+- `scripts/ccagy.sh`: prefix + `agy -p` from a clean cwd, with a `--selftest` for the model picker
 - `README.md` (EN, default) / `README.zh-TW.md` / `README.zh-CN.md`
 - `AGENTS.md`: shared system prompt; `CLAUDE.md` is a symlink to it

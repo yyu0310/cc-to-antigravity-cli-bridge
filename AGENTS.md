@@ -11,7 +11,7 @@ The honest scope is small. As of 2026-07, `agy` has no native memory API and no 
 ## What's here
 
 - `research-prefix.md`: model-agnostic research-method prompt prefix (works for `agy -p`, `grok -p`, `claude -p`)
-- `scripts/ccagy.sh`: wrapper that prepends the prefix and runs `agy -p` from a clean temp cwd
+- `scripts/ccagy.sh`: wrapper that prepends the prefix and runs `agy -p` from a clean temp cwd; `scripts/ccagy.sh --selftest` checks the model picker with fixed fake lists
 - `README.md` (EN default), `README.zh-TW.md`, `README.zh-CN.md`
 - `AGENTS.md` / `CLAUDE.md`: shared system prompt (symlink)
 
@@ -19,6 +19,8 @@ The honest scope is small. As of 2026-07, `agy` has no native memory API and no 
 
 - `agy` runs on your Gemini subscription quota when logged in with Google. Do not set `GEMINI_API_KEY`, which forces API billing instead.
 - `agy -p "..."` is the non-interactive one-shot mode; `--model "..."` takes the exact display name from `agy models`.
+- Model names change often, so do not hardcode one. `agy models` is the source of truth; in a 2026-12 test it listed only Gemini 4 Hydrogen (High, XHigh, Medium, Low). With no model argument, `ccagy.sh` picks a Pro family first, then the newest version, then High effort.
+- Google removed Claude and GPT-OSS from `agy` on 2026-11-02. Gemini 4 Argon is only for Google AI Ultra and directly paid Google AI Pro plans; trial or promo-bundled accounts get an `unavailable` error from `agy`, which is plan gating, not a wrapper bug.
 - System prompt is shared by symlinking `AGENTS.md` to your `CLAUDE.md`.
 - No memory sync and no hook-level security: `agy` has neither a memory API nor a documented hook schema as of 2026-07.
 
