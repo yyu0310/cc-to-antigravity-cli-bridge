@@ -4,7 +4,7 @@ Context for AI assistants working in this repository. `CLAUDE.md` is a symlink t
 
 ## What this project is
 
-A minimal bridge for driving Google's Antigravity CLI (`agy`) from Claude Code (CC). It is the CLI counterpart to the IDE-based `claude-code-antigravity-ide-bridge`, and the third in a series of CC harness bridges (Grok, Codex, Antigravity).
+A minimal bridge for driving Google's Antigravity CLI (`agy`) from Claude Code (CC). It replaces the IDE-based `claude-code-antigravity-ide-bridge` (now archived) and is the third in a series of CC harness bridges (Grok, Codex, Antigravity).
 
 The honest scope is small. As of 2026-07, `agy` has no native memory API and no documented hook schema, so a full bridge (memory sync, hook adapters) is not possible. What works is system-prompt sharing and a research-method prompt prefix that lifts search quality. See `README.md`.
 
@@ -19,8 +19,8 @@ The honest scope is small. As of 2026-07, `agy` has no native memory API and no 
 
 - `agy` runs on your Gemini subscription quota when logged in with Google. Do not set `GEMINI_API_KEY`, which forces API billing instead.
 - `agy -p "..."` is the non-interactive one-shot mode; `--model "..."` takes the exact display name from `agy models`.
-- Model names change often, so do not hardcode one. `agy models` is the source of truth; in a 2026-12 test it listed only Gemini 4 Hydrogen (High, XHigh, Medium, Low). With no model argument, `ccagy.sh` picks a Pro family first, then the newest version, then High effort.
-- Google removed Claude and GPT-OSS from `agy` on 2026-11-02. Gemini 4 Argon is only for Google AI Ultra and directly paid Google AI Pro plans; trial or promo-bundled accounts get an `unavailable` error from `agy`, which is plan gating, not a wrapper bug.
+- Model names change often, so do not hardcode one. `agy models` is the source of truth; in a 2026-12 test it listed only Gemini 4 Hydrogen (High, XHigh, Medium, Low). With no model argument, `ccagy.sh` picks a Pro family first, then the newest version, then High effort. It reads `agy models` on every run, so renamed or removed models need no code or doc change.
+- Google removed Claude and GPT-OSS from `agy` on 2026-11-02. Which models appear depends on the Google plan: Gemini 4 Hydrogen is on every plan and is the default for Free, Google AI Plus and trial accounts, while paid Google AI Pro and Ultra add more (https://antigravity.google/docs/models). An `unavailable` error from `agy` is plan gating, not a wrapper bug.
 - System prompt is shared by symlinking `AGENTS.md` to your `CLAUDE.md`.
 - No memory sync and no hook-level security: `agy` has neither a memory API nor a documented hook schema as of 2026-07.
 

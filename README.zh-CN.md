@@ -6,7 +6,7 @@
 
 从 Claude Code 驱动 Google 的 Antigravity CLI（`agy`）：用你已有的 Gemini 订阅做搜索与辅助、与 Claude 共用一份 system prompt，需要时再垫一段研究方法前缀拉高 headless 回答质量。
 
-这是 [claude-code-antigravity-ide-bridge](https://github.com/yyu0310/claude-code-antigravity-ide-bridge) 的 CLI 版，也是 CC harness bridge 系列（Grok、Codex、Antigravity）的第三张。
+这个 CLI 版取代已归档的 [claude-code-antigravity-ide-bridge](https://github.com/yyu0310/claude-code-antigravity-ide-bridge)，也是 CC harness bridge 系列（Grok、Codex、Antigravity）的第三张。
 
 ## 为什么值得用
 
@@ -70,11 +70,11 @@ ln -s CLAUDE.md AGENTS.md
 
 ## 模型
 
-`--model` 的值是 `agy models` 列出的逐字显示名称。清单经常变动，请以 `agy models` 为准，不要照抄表格。2026-12 的实测只列出 Gemini 4 Hydrogen（High、XHigh、Medium、Low），名称里没有 Pro 也没有 Flash。`ccagy.sh` 会自动从实时清单挑。
+`--model` 的值是 `agy models` 列出的逐字显示名称。清单经常变动，请以 `agy models` 为准，不要照抄表格。2026-12 的实测只列出 Gemini 4 Hydrogen（High、XHigh、Medium、Low），名称里没有 Pro 也没有 Flash。`ccagy.sh` 每次执行都会读 `agy models` 自动挑，Google 改名或下架模型时不用改任何东西；只有想指定某个模型时才需要带模型名称。
 
 Google 已在 2026-11-02 把 Claude 与 GPT-OSS 从 `agy` 移除。
 
-Gemini 4 Argon 是 Pro 级模型，只给 Google AI Ultra 与直接付费的 Google AI Pro 方案。试用或绑约促销的账号看不到它，`agy` 会回 `unavailable` 错误。这是方案限制，不是 wrapper 坏掉。
+看得到哪些模型取决于你的 Google 方案。Gemini 4 Hydrogen 所有方案都有，也是 Free、Google AI Plus 与试用账号的默认模型；付费的 Google AI Pro 与 Ultra 会多出其他模型。这份清单 Google 也会改，以官方 [models 页](https://antigravity.google/docs/models) 为准。`agy` 对某个模型回 `unavailable` 是方案限制，不是 wrapper 坏掉。
 
 ## 范围说明
 

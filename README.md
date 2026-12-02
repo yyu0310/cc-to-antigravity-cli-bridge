@@ -6,7 +6,7 @@
 
 Drive Google's Antigravity CLI (`agy`) from Claude Code: use your Gemini subscription for search and model work that pairs well with Claude, share one system prompt, and optionally lift headless answers with a research-method prefix.
 
-CLI counterpart to [claude-code-antigravity-ide-bridge](https://github.com/yyu0310/claude-code-antigravity-ide-bridge). Third in the CC harness bridge series (Grok, Codex, Antigravity).
+Replaces [claude-code-antigravity-ide-bridge](https://github.com/yyu0310/claude-code-antigravity-ide-bridge), which is now archived. Third in the CC harness bridge series (Grok, Codex, Antigravity).
 
 ## Why this is useful
 
@@ -70,11 +70,11 @@ ln -s CLAUDE.md AGENTS.md
 
 ## Models
 
-`--model` takes the exact display name from `agy models`. The list changes often, so treat `agy models` as the source of truth and do not copy names from a table. In a 2026-12 test it listed only Gemini 4 Hydrogen (High, XHigh, Medium, Low), with no Pro or Flash in the name. `ccagy.sh` picks from the live list for you.
+`--model` takes the exact display name from `agy models`. The list changes often, so treat `agy models` as the source of truth and do not copy names from a table. In a 2026-12 test it listed only Gemini 4 Hydrogen (High, XHigh, Medium, Low), with no Pro or Flash in the name. `ccagy.sh` picks from the live list for you. It reads `agy models` on every run, so when Google renames or removes a model you don't need to change anything. Pass a model name only when you want a specific one.
 
 Google removed Claude and GPT-OSS from `agy` on 2026-11-02.
 
-Gemini 4 Argon, the Pro-tier model, is only for Google AI Ultra and directly paid Google AI Pro plans. Trial or promo-bundled accounts do not see it, and `agy` answers with an `unavailable` error. That is plan gating, not a broken wrapper.
+Which models you see depends on your Google plan. Gemini 4 Hydrogen is on every plan and is the default for Free, Google AI Plus and trial accounts; paid Google AI Pro and Ultra plans add more. Google changes this list too, so check the [models page](https://antigravity.google/docs/models). If `agy` answers `unavailable` for a model, that is plan gating, not a broken wrapper.
 
 ## Scope notes
 

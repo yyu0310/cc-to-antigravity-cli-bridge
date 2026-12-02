@@ -1,6 +1,6 @@
 # cc-to-antigravity-cli-bridge
 
-> Drive Google's Antigravity CLI (agy) from Claude Code for complementary search, subscription-quota use, and light multi-model assist. System-prompt sharing plus a research-method prompt prefix. CLI counterpart to claude-code-antigravity-ide-bridge.
+> Drive Google's Antigravity CLI (agy) from Claude Code for complementary search, subscription-quota use, and light multi-model assist. System-prompt sharing plus a research-method prompt prefix. Replaces the archived claude-code-antigravity-ide-bridge.
 
 ## What this repo does
 
@@ -17,7 +17,8 @@ Antigravity CLI (agy) reaches Gemini models on a Google subscription. The list c
 
 - agy runs on the Gemini subscription quota when logged in with Google; setting GEMINI_API_KEY forces API billing instead
 - agy -p is the non-interactive one-shot mode; --model takes the exact display name from `agy models`
-- Gemini 4 Argon (Pro tier) is only for Google AI Ultra and directly paid Google AI Pro plans; trial or promo-bundled accounts get an `unavailable` error from agy, which is plan gating, not a wrapper bug
+- Model names change often (renamed, removed, new families). Do not hardcode them, and do not update this repo when they change: ccagy.sh reads `agy models` on every run and picks one. Pass a model name only to force a specific model
+- Which models appear depends on the Google plan: Gemini 4 Hydrogen is on every plan and is the default for Free, Google AI Plus and trial accounts; paid Google AI Pro and Ultra add more (https://antigravity.google/docs/models). An `unavailable` error from agy is plan gating, not a wrapper bug
 - Claude Code remains the daily driver; this repo is a complementary lane, not a replacement
 
 ## Scope
